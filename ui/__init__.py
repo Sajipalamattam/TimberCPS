@@ -6,10 +6,8 @@ from .machine_graphics import VisualClamp, VisualConveyor, VisualCuttingZone, Vi
 from .main_window import MainWindow
 from .simulation_controller import SimulationController
 from .simulation_view import SimulationView
-from .ui_controller import UIController
 
 __all__ = [
-    "UIController",
     "MainWindow",
     "SimulationController",
     "SimulationView",

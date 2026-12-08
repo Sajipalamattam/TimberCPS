@@ -49,15 +49,16 @@ python -m pytest -q
 - `digital_twin/` — operational state representation
 - `optimization/` — cutting strategies, planning, and waste calculations
 - `simulation/` — workflow state machine and simulated actuators
-- `actuators/` — actuator package interfaces
+- `actuators/` — deprecated compatibility imports for the implementations in `simulation/actuators/`
 - `ui/` — PySide6 window, dashboard, controller, and visual components
 - `experiments/` — experiment configuration, execution, and comparison
 - `data/`, `config/` — sample inputs and application settings
-- `reports/` — production report generation
+- `reports/` — reserved for the planned report feature; report export is not implemented yet
 - `test_*.py` — project tests
 
 ## Limitations
 
 - Actuator behavior and production results are simulated; no physical machine or PLC integration is included.
 - Sample inputs and optimization results should be validated against operational requirements and real production data before being used for production decisions.
+- Text and PDF production report export are not implemented yet.
 - The GUI is a development interface, not a certified industrial control system.
