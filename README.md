@@ -1,45 +1,63 @@
 # TimberCPS
 
-This repository contains the initial architecture skeleton for the Intelligent Cyber-Physical Digital Twin for Timber Handling and Cutting Optimization project.
+TimberCPS is a Python desktop prototype for simulating timber handling and cutting optimization. It combines a digital-twin state model, a discrete simulation workflow, cutting-plan optimization, and a PySide6 interface.
 
-## Scope of this phase
+This is a software simulation prototype. It is not connected to production machinery, and its calculations have not been established as production-validated results.
 
-This is a structural scaffold only. The implementation does not yet include:
+## Current capabilities
 
-- optimization algorithms
-- simulation behavior
-- runtime machine logic
-- PySide6 view implementation
-- animation or rendering logic
-- real production calculations
+- Model timber logs, defects, product definitions, breakdown plans, and production summaries.
+- Generate and score cutting strategies using geometry, product suitability, defects, utilization, and waste.
+- Simulate machine workflow and actuator behavior, including conveyor, clamp, rotator, and saw operations.
+- Exercise parallel and longitudinal breakdown workflows and track recovered material.
+- Run configured experiments and compare strategy results.
+- Use a PySide6 desktop interface to control the simulation and view machine, log, cut, and production information.
 
-## Architectural principles
+## Architecture
 
-The project follows the approved separation of responsibilities:
+- `DigitalTwin` stores the operational state exposed to the rest of the application.
+- `SimulationEngine` advances the workflow and actuators, manages state transitions, and synchronizes the digital-twin snapshot.
+- `OptimizationEngine` evaluates candidate cutting strategies independently of the UI.
+- The UI uses a `SimulationController` to issue commands and receive updates; it does not own simulation or optimization logic.
+- Dataclasses in `models/` represent domain entities and results.
 
-1. DigitalTwin owns the live system state.
-2. SimulationEngine owns the workflow.
-3. OptimizationEngine owns decision-making.
-4. Actuators own machine behavior.
-5. UI only observes and controls the system.
-6. Optimization does not import PySide6.
-7. Core simulation does not depend on UI code.
-8. System state is not duplicated across modules.
-9. Dataclasses are used for domain data structures.
+## Getting started
 
-## Project structure
+Use Python 3.10 or later.
 
-- models/
-- digital_twin/
-- optimization/
-- simulation/
-- actuators/
-- ui/
-- reports/
-- data/
-- config/
-- tests/
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+```
 
-## Next step
+The application starts with a sample timber log and product definition. The source data under `data/` also includes sample product definitions and timber logs.
 
-The next stage will add actual runtime behavior and implementation details while preserving the architecture defined in this skeleton.
+## Tests
+
+Install pytest in the active environment if it is not already available, then run:
+
+```powershell
+python -m pip install pytest
+python -m pytest -q
+```
+
+## Project layout
+
+- `models/` — domain models and accounting data
+- `digital_twin/` — operational state representation
+- `optimization/` — cutting strategies, planning, and waste calculations
+- `simulation/` — workflow state machine and simulated actuators
+- `actuators/` — actuator package interfaces
+- `ui/` — PySide6 window, dashboard, controller, and visual components
+- `experiments/` — experiment configuration, execution, and comparison
+- `data/`, `config/` — sample inputs and application settings
+- `reports/` — production report generation
+- `test_*.py` — project tests
+
+## Limitations
+
+- Actuator behavior and production results are simulated; no physical machine or PLC integration is included.
+- Sample inputs and optimization results should be validated against operational requirements and real production data before being used for production decisions.
+- The GUI is a development interface, not a certified industrial control system.
