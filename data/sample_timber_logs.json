@@ -1,0 +1,35 @@
+{
+  "deterministic": [
+    {
+      "timber_id": "LOG-DET-001",
+      "wood_type": "Spruce",
+      "length": 6.0,
+      "diameter": 0.42,
+      "quality": 0.85,
+      "defects": [
+        {"defect_id": "KNOT-001", "defect_type": "knot", "position": 1.8, "size": 0.15, "severity": 0.8}
+      ]
+    },
+    {
+      "timber_id": "LOG-DET-002",
+      "wood_type": "Pine",
+      "length": 5.5,
+      "diameter": 0.38,
+      "quality": 0.72,
+      "defects": [
+        {"defect_id": "CRACK-001", "defect_type": "crack", "position": 2.9, "size": 0.2, "severity": 0.6},
+        {"defect_id": "ROTTEN-001", "defect_type": "rotten", "position": 4.5, "size": 0.25, "severity": 0.9}
+      ]
+    },
+    {
+      "timber_id": "LOG-DET-003",
+      "wood_type": "Oak",
+      "length": 7.0,
+      "diameter": 0.5,
+      "quality": 0.9,
+      "defects": [
+        {"defect_id": "KNOT-002", "defect_type": "knot", "position": 3.4, "size": 0.12, "severity": 0.5}
+      ]
+    }
+  ]
+}
